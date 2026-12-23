@@ -11,21 +11,26 @@ De frontend staat in een aparte repo: [Ocean-3js](https://github.com/HamzaTazi9/
 - Hosting: Render
 
 ## Status
-Deze repo is nog in opbouw. De server en de routes zijn nog niet gebouwd. Er is dus nog geen `package.json` en `npm start` werkt nog niet. Dit komt in de volgende issues.
+Deze repo is nog in opbouw.
 
-## Starten (zodra de server er is)
+- **Klaar:** de Express-server met MongoDB, `GET /lichtjes` en `POST /lichtjes`.
+- **Nog te bouwen:** `GET /hoofdstukken`, `GET /lichtjes/stats` en de live updates met Primus (`lichtje:nieuw`).
+
+## Starten
 1. `npm install`
 2. Kopieer `.env.example` naar `.env` en vul de waarden in (zie hieronder).
 3. `npm start`
+
+De server draait dan op `http://localhost:3000` (of op de poort uit `.env`). Lukt het verbinden met MongoDB niet, dan stopt hij met een duidelijke melding.
 
 ## Omgevingsvariabelen
 Alles wat geheim of instelbaar is, staat in `.env`. Dit bestand komt **nooit** in git. In `.env.example` staan alleen de namen, zonder echte waarden.
 
 | Naam | Waarvoor |
 | --- | --- |
-| `MONGODB_URI` | De verbindingsstring naar MongoDB Atlas. Zet die nooit in een chat, een issue of de code. |
-
-Er komen nog variabelen bij (bijvoorbeeld de poort en het adres van de frontend). Die worden toegevoegd in het issue van de server.
+| `MONGODB_URI` | De verbindingsstring naar MongoDB Atlas. Verplicht. Zet die nooit in een chat, een issue of de code. |
+| `PORT` | De poort van de server. Leeg betekent `3000`. |
+| `CORS_ORIGIN` | Het adres van de frontend die de backend mag aanroepen. Leeg betekent `http://localhost:5173`. |
 
 ## API-contract
 Dit contract wordt door de frontend gebruikt. Verander het niet zonder overleg.
@@ -46,7 +51,7 @@ Dit contract wordt door de frontend gebruikt. Verander het niet zonder overleg.
 - `lichtje:nieuw`: gaat naar alle bezoekers na elke POST.
 
 **Regels**
-- De **server** kiest de afloop (komt aan, teruggestuurd, gaat uit), nooit de browser.
+- De **server** kiest de afloop, nooit de browser. De waarden zijn `arrives` (komt aan), `sentBack` (teruggestuurd) en `goesOut` (gaat uit). Nu hebben ze alle drie dezelfde kans.
 - De dromen komen uit een vaste lijst: `thuis`, `werk`, `studie`, `familie`, `vrijheid`. Er is geen vrije tekst, zodat er niets kwetsends op de zee kan verschijnen.
 
 ## Werkwijze
