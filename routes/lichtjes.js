@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import Lichtje, { DROMEN, AFLOPEN } from '../models/Lichtje.js'
+import { stuurNieuwLichtje } from '../live.js'
 
 // Maximaal aantal lichtjes dat we naar de zee sturen (desktop).
 const MAX_LICHTJES = 500
@@ -63,6 +64,8 @@ router.post('/', async (req, res) => {
 
   const lichtje = await Lichtje.create({ droom, afloop: kiesAfloop() })
   res.status(201).json(lichtje)
+  // Pas na het opslaan: zo horen bezoekers alleen over lichtjes die echt bestaan.
+  stuurNieuwLichtje(lichtje)
 })
 
 export default router

@@ -13,8 +13,8 @@ De frontend staat in een aparte repo: [Ocean-3js](https://github.com/HamzaTazi9/
 ## Status
 Deze repo is nog in opbouw.
 
-- **Klaar:** de Express-server met MongoDB, `GET /lichtjes`, `POST /lichtjes` en `GET /lichtjes/stats`.
-- **Nog te bouwen:** `GET /hoofdstukken` en de live updates met Primus (`lichtje:nieuw`).
+- **Klaar:** de Express-server met MongoDB, `GET /lichtjes`, `POST /lichtjes`, `GET /lichtjes/stats` en de live updates met Primus (`lichtje:nieuw`).
+- **Nog te bouwen:** `GET /hoofdstukken`.
 
 ## Starten
 1. `npm install`
@@ -30,7 +30,7 @@ Alles wat geheim of instelbaar is, staat in `.env`. Dit bestand komt **nooit** i
 | --- | --- |
 | `MONGODB_URI` | De verbindingsstring naar MongoDB Atlas. Verplicht. Zet die nooit in een chat, een issue of de code. |
 | `PORT` | De poort van de server. Leeg betekent `3000`. |
-| `CORS_ORIGIN` | Het adres van de frontend die de backend mag aanroepen. Leeg betekent `http://localhost:5173`. |
+| `CORS_ORIGIN` | Het adres van de frontend die de backend mag aanroepen, ook voor de live updates. Leeg betekent `http://localhost:5173`. |
 
 ## API-contract
 Dit contract wordt door de frontend gebruikt. Verander het niet zonder overleg.
@@ -49,6 +49,12 @@ Dit contract wordt door de frontend gebruikt. Verander het niet zonder overleg.
 
 **Websocket**
 - `lichtje:nieuw`: gaat naar alle bezoekers na elke POST.
+
+Het bericht ziet er zo uit, met hetzelfde lichtje als in het antwoord op de POST:
+```json
+{ "event": "lichtje:nieuw", "lichtje": { "droom": "thuis", "afloop": "arrives", "tijd": "..." } }
+```
+Het bestand waarmee een browser kan verbinden, staat op `/primus/primus.js`. Alleen het adres uit `CORS_ORIGIN` mag een verbinding openen.
 
 **Regels**
 - De **server** kiest de afloop, nooit de browser. De waarden zijn `arrives` (komt aan), `sentBack` (teruggestuurd) en `goesOut` (gaat uit). Nu hebben ze alle drie dezelfde kans.
