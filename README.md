@@ -13,8 +13,8 @@ De frontend staat in een aparte repo: [Ocean-3js](https://github.com/HamzaTazi9/
 ## Status
 Deze repo is nog in opbouw.
 
-- **Klaar:** de Express-server met MongoDB, `GET /lichtjes` en `POST /lichtjes`.
-- **Nog te bouwen:** `GET /hoofdstukken`, `GET /lichtjes/stats` en de live updates met Primus (`lichtje:nieuw`).
+- **Klaar:** de Express-server met MongoDB, `GET /lichtjes`, `POST /lichtjes` en `GET /lichtjes/stats`.
+- **Nog te bouwen:** `GET /hoofdstukken` en de live updates met Primus (`lichtje:nieuw`).
 
 ## Starten
 1. `npm install`
